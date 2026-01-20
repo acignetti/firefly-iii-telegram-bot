@@ -55,6 +55,7 @@ async function showAccounts(ctx: MyContext) {
 
     const accounts = (await firefly(userSettings).Accounts.listAccount(
       undefined, ACCOUNTS_PAGE_LIMIT, page, balanceToDate, accType as AccountTypeFilter)).data.data
+      .filter(acc => acc.attributes.active !== false)
     log('accounts: %O', accounts)
 
     const keyboard = createAccountsMenuKeyboard(ctx, accType as AccountTypeFilter)
